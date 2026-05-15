@@ -1,0 +1,21 @@
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.out
+*.exe
+*.o
+*.obj
+
+# Personal solutions (uncomment if you don't want to share)
+# solutions/*.cpp
+# !solutions/template.cpp
+# !solutions/.gitkeep
