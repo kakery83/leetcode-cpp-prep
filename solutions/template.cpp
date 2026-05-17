@@ -1,7 +1,23 @@
 // LeetCode C++ 刷题模板
-// 使用方法：复制此文件，重命名为题号.cpp，在 solve() 中编写题解
+// 使用方法：复制此文件，重命名为题号.cpp，在 Solution 中编写题解
 
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <array>
+#include <deque>
+#include <functional>
+#include <iostream>
+#include <limits>
+#include <map>
+#include <memory>
+#include <numeric>
+#include <queue>
+#include <set>
+#include <stack>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <utility>
+#include <vector>
 using namespace std;
 
 // ===== 常用别名 =====
@@ -53,49 +69,45 @@ public:
     }
 };
 
-// ===== Trie 树模板 =====
+// ===== Trie 树模板（RAII 版本）=====
 class TrieNode {
 public:
-    TrieNode* children[26];
-    bool isEnd;
-    TrieNode() {
-        memset(children, 0, sizeof(children));
-        isEnd = false;
-    }
+    array<unique_ptr<TrieNode>, 26> children{};
+    bool isEnd = false;
 };
 
 class Trie {
-    TrieNode* root;
+    unique_ptr<TrieNode> root;
 public:
-    Trie() { root = new TrieNode(); }
+    Trie() : root(make_unique<TrieNode>()) {}
 
     void insert(const string& word) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char c : word) {
             int idx = c - 'a';
             if (!node->children[idx])
-                node->children[idx] = new TrieNode();
-            node = node->children[idx];
+                node->children[idx] = make_unique<TrieNode>();
+            node = node->children[idx].get();
         }
         node->isEnd = true;
     }
 
     bool search(const string& word) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char c : word) {
             int idx = c - 'a';
             if (!node->children[idx]) return false;
-            node = node->children[idx];
+            node = node->children[idx].get();
         }
         return node->isEnd;
     }
 
     bool startsWith(const string& prefix) {
-        TrieNode* node = root;
+        TrieNode* node = root.get();
         for (char c : prefix) {
             int idx = c - 'a';
             if (!node->children[idx]) return false;
-            node = node->children[idx];
+            node = node->children[idx].get();
         }
         return true;
     }
@@ -112,7 +124,7 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    Solution sol;
+    [[maybe_unused]] Solution sol;
 
     // 编写测试用例
 
